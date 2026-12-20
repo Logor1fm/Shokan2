@@ -1,0 +1,1099 @@
+```html
+<!DOCTYPE html>
+<html lang="kk" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шоқантану — Интерактивті Тест (188 сұрақ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Анимациялар мен скроллбар стилі */
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.92);
+            backdrop-filter: blur(12px);
+        }
+        /* Сұрақтар картасы скроллбары */
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 9999px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Жоғарғы панель (Header) -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/70 glass-card">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <button onclick="showScreen('menu')" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div class="text-left">
+                    <h1 class="font-bold text-base sm:text-lg leading-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">Шоқантану</h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">188 сұрақ • Интерактивті тест</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2">
+                <!-- Базаны көру батырмасы -->
+                <button onclick="showScreen('database')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <span>База (188)</span>
+                </button>
+                <!-- Тақырыпты ауыстыру (Dark/Light mode) -->
+                <button id="themeToggle" onclick="toggleTheme()" title="Режимді ауыстыру" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition-colors">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Негізгі контент -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- 1. БАСТЫ МЕНЮ ЭКРАНЫ -->
+        <section id="screen-menu" class="fade-in space-y-6">
+            <!-- Hero бөлімі -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-6 sm:p-10 text-white shadow-xl shadow-indigo-500/20">
+                <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full bg-indigo-900/20 blur-2xl"></div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-4">
+                        🎓 Емтиханға дайындық платформасы
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">«Шоқантану» пәнінен толық тест</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Ш. Уәлихановтың өмірі, еңбектері, Сібір кадет корпусы, Ыстықкөл, Құлжа, Қашғария экспедициялары, Петербург кезеңі, сот реформасы және ғылыми мұрасы бойынша барлық <strong>188 сұрақ</strong> қамтылған.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Соңғы нәтижелер статистикасы (localStorage) -->
+            <div id="historyBanner" class="hidden rounded-2xl glass-card border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
+                        📊
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Соңғы нәтижеңіз</p>
+                        <p id="lastScoreText" class="text-sm sm:text-base font-bold text-slate-800 dark:text-white"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="retryLastMistakesBtn" onclick="startLastMistakes()" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/30 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 transition-colors">
+                        Қатемен жұмыс
+                    </button>
+                    <button onclick="clearHistory()" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
+                        Тазалау
+                    </button>
+                </div>
+            </div>
+
+            <!-- Баптаулар картасы -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Тест режимі мен диапазон -->
+                <div class="lg:col-span-8 glass-card border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
+                    <!-- 1. Режим -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-3">1. Тест режимін таңдаңыз:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="testMode" value="practice" checked class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/70 dark:peer-checked:bg-indigo-950/40 transition-all h-full">
+                                    <div class="flex items-center gap-2.5 mb-1">
+                                        <span class="text-xl">💡</span>
+                                        <span class="font-bold text-slate-800 dark:text-white">Жаттығу режимі</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Жауапты бірден тексереді, дұрыс нұсқасын көрсетеді.</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="testMode" value="exam" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 peer-checked:border-purple-600 peer-checked:bg-purple-50/70 dark:peer-checked:bg-purple-950/40 transition-all h-full">
+                                    <div class="flex items-center gap-2.5 mb-1">
+                                        <span class="text-xl">⏱️</span>
+                                        <span class="font-bold text-slate-800 dark:text-white">Емтихан режимі</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Таймермен өтеді, барлық нәтиже тест соңында шығады.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Диапазон -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-3">2. Сұрақтар диапазоны:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="questionRange" value="all" checked class="peer sr-only">
+                                <div class="px-3 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-center text-sm font-semibold peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white transition-all">
+                                    Барлығы (1–188)
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="questionRange" value="1-50" class="peer sr-only">
+                                <div class="px-3 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-center text-sm font-semibold peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white transition-all">
+                                    1–50 сұрақ
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="questionRange" value="51-100" class="peer sr-only">
+                                <div class="px-3 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-center text-sm font-semibold peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white transition-all">
+                                    51–100 сұрақ
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="questionRange" value="101-150" class="peer sr-only">
+                                <div class="px-3 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-center text-sm font-semibold peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white transition-all">
+                                    101–150 сұрақ
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="questionRange" value="151-188" class="peer sr-only">
+                                <div class="px-3 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-center text-sm font-semibold peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white transition-all">
+                                    151–188 сұрақ
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="questionRange" value="random30" class="peer sr-only">
+                                <div class="px-3 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-center text-sm font-semibold peer-checked:border-fuchsia-600 peer-checked:bg-fuchsia-600 peer-checked:text-white transition-all">
+                                    🎲 Кездейсоқ 30
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Қосымша опциялар және бастау -->
+                <div class="lg:col-span-4 glass-card border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-200">3. Қосымша опциялар:</label>
+                        
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 cursor-pointer">
+                            <div>
+                                <p class="text-sm font-semibold">Сұрақтарды араластыру</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Реттілігі кездейсоқ болады</p>
+                            </div>
+                            <input type="checkbox" id="shuffleQuestions" class="w-5 h-5 accent-indigo-600 rounded cursor-pointer">
+                        </label>
+
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 cursor-pointer">
+                            <div>
+                                <p class="text-sm font-semibold">Жауаптарды араластыру</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">A–E нұсқаларын ауыстыру</p>
+                            </div>
+                            <input type="checkbox" id="shuffleOptions" class="w-5 h-5 accent-indigo-600 rounded cursor-pointer">
+                        </label>
+
+                        <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 text-xs text-indigo-700 dark:text-indigo-300 leading-relaxed">
+                            ⌨️ <strong>Жылдам пернелер:</strong> жауапты таңдау үшін <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm font-mono">1-5</kbd> немесе <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm font-mono">A-E</kbd>, ауысу үшін <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm font-mono">→</kbd> батырмаларын қолдануға болады.
+                        </div>
+                    </div>
+
+                    <button onclick="startNewQuiz()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-base shadow-lg shadow-indigo-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        <span>Тестті бастау</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ТЕСТ ӨТУ ЭКРАНЫ -->
+        <section id="screen-quiz" class="hidden fade-in space-y-5">
+            <!-- Жоғарғы статус панелі -->
+            <div class="glass-card border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="confirmExitQuiz()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="Менюге қайту">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </button>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="quizModeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"></span>
+                            <span id="quizCounter" class="text-sm font-bold text-slate-700 dark:text-slate-200">1 / 188</span>
+                        </div>
+                        <p id="quizOriginalNum" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-sm font-semibold text-slate-700 dark:text-slate-200">
+                        <span>⏱️</span>
+                        <span id="quizTimer">00:00</span>
+                    </div>
+                    <button onclick="toggleNavigatorModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold flex items-center gap-1.5 lg:hidden">
+                        <span>🗺️</span>
+                        <span>Карта</span>
+                    </button>
+                    <button onclick="finishQuiz()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                        Аяқтау
+                    </button>
+                </div>
+
+                <!-- Прогресс жолағы -->
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="quizProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Сұрақ және жауап нұсқалары -->
+                <div class="lg:col-span-8 glass-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
+                    <div class="flex items-start justify-between gap-4">
+                        <h3 id="questionText" class="text-lg sm:text-xl font-bold leading-snug text-slate-900 dark:text-white"></h3>
+                        <button id="bookmarkBtn" onclick="toggleBookmark()" title="Белгілеп қою" class="shrink-0 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-slate-400 transition-colors">
+                            <svg id="bookmarkIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="optionsContainer" class="space-y-3"></div>
+
+                    <!-- Навигация батырмалары -->
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                        <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            <span>Алдыңғы</span>
+                        </button>
+                        <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 transition-all flex items-center gap-2">
+                            <span>Келесі</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Сұрақтар картасы (Desktop) -->
+                <aside class="hidden lg:block lg:col-span-4 glass-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm sticky top-24">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-sm text-slate-800 dark:text-white">Сұрақтар картасы</h4>
+                        <span id="navStats" class="text-xs text-slate-500 dark:text-slate-400"></span>
+                    </div>
+                    <div id="questionNavigator" class="grid grid-cols-6 gap-1.5 max-h-[380px] overflow-y-auto custom-scroll pr-1"></div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Дұрыс</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Қате</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-500"></span> Белгіленген</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-amber-400"></span> Жұлдызша</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 3. НӘТИЖЕ ЭКРАНЫ -->
+        <section id="screen-result" class="hidden fade-in space-y-6">
+            <div class="glass-card border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm text-center space-y-6">
+                <div id="resultEmoji" class="text-6xl">🎉</div>
+                <div>
+                    <h2 id="resultTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2"></h2>
+                    <p id="resultSubtitle" class="text-slate-500 dark:text-slate-400 text-sm sm:text-base"></p>
+                </div>
+
+                <!-- Пайыздық шеңбер -->
+                <div class="inline-flex items-center justify-center w-32 h-32 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 p-1.5 shadow-xl shadow-indigo-500/20">
+                    <div class="w-full h-full rounded-full bg-white dark:bg-slate-900 flex flex-col items-center justify-center">
+                        <span id="resultPercent" class="text-3xl font-extrabold text-slate-900 dark:text-white">0%</span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">нәтиже</span>
+                    </div>
+                </div>
+
+                <!-- Статистика карточкалары -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-900/50">
+                        <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400" id="resCorrect">0</p>
+                        <p class="text-xs font-medium text-emerald-700 dark:text-emerald-300 mt-1">Дұрыс</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/50">
+                        <p class="text-2xl font-extrabold text-rose-600 dark:text-rose-400" id="resWrong">0</p>
+                        <p class="text-xs font-medium text-rose-700 dark:text-rose-300 mt-1">Қате</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <p class="text-2xl font-extrabold text-slate-600 dark:text-slate-300" id="resSkipped">0</p>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Жауапсыз</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-900/50">
+                        <p class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 font-mono" id="resTime">00:00</p>
+                        <p class="text-xs font-medium text-indigo-700 dark:text-indigo-300 mt-1">Уақыт</p>
+                    </div>
+                </div>
+
+                <!-- Әрекет батырмалары -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button id="retryMistakesBtn" onclick="retryMistakes()" class="hidden px-6 py-3.5 rounded-2xl font-bold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-500/20 transition-all">
+                        Қатемен жұмыс жасау
+                    </button>
+                    <button onclick="startNewQuiz()" class="px-6 py-3.5 rounded-2xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/20 transition-all">
+                        Қайта өту
+                    </button>
+                    <button onclick="showScreen('menu')" class="px-6 py-3.5 rounded-2xl font-bold text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                        Басты меню
+                    </button>
+                </div>
+            </div>
+
+            <!-- Жауаптарды талдау -->
+            <div class="glass-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Жауаптарға шолу</h3>
+                <div id="reviewList" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- 4. ТОЛЫҚ БАЗА (188 СҰРАҚ) -->
+        <section id="screen-database" class="hidden fade-in space-y-5">
+            <div class="glass-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Сұрақтар базасы (188)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Барлық сұрақтар мен дұрыс жауаптар тізімі</p>
+                    </div>
+                    <button onclick="showScreen('menu')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+                        ← Менюге қайту
+                    </button>
+                </div>
+                <div class="relative">
+                    <input type="text" id="dbSearchInput" oninput="renderDatabase()" placeholder="Сұрақ немесе жауап бойынша іздеу..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <p id="dbCountText" class="text-xs text-slate-500 dark:text-slate-400"></p>
+            </div>
+            <div id="dbList" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- Мобильді сұрақтар картасы (Modal) -->
+    <div id="navigatorModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md glass-card rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h4 class="font-bold text-base">Сұрақтар картасы</h4>
+                <button onclick="toggleNavigatorModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+            </div>
+            <div id="mobileQuestionNavigator" class="grid grid-cols-6 gap-2 max-h-[55vh] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+    </div>
+
+    <!-- Хабарлама терезесі (Confirm орнына) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm glass-card rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-2xl text-center space-y-4">
+            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Тестті аяқтап шығасыз ба?</h4>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Ағымдағы прогресс сақталмайды.</p>
+            <div class="flex gap-3 justify-center pt-2">
+                <button onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Жоқ, жалғастыру</button>
+                <button onclick="confirmExitAction()" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-rose-600 hover:bg-rose-700 text-white transition-colors">Иә, шығу</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Барлық 188 сұрақ (дұрыс жауап индексі: 0=A, 1=B, 2=C, 3=D, 4=E)
+        const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+        const QUESTIONS = [
+            { id: 1, q: "Ш. Уәлихановтың өмірі мен қызметін зерттеу деректеріне жатады:", o: ["Архив құжаттары", "Ш. Уәлихановтың өзі жазған ғылыми еңбектері", "Ш. Уәлихановтың замандастарының естелік жазбалары", "Ш. Уәлихановтың эпистолярлық мұрасы", "Жауаптардың барлығы дұрыс"], a: 4 },
+            { id: 2, q: "Ш. Уәлихановтың өмірі мен қызметі жөнінде мәлімет беретін әдебиеттің бірінші тобына не жатады?", o: ["1917 жылғы революцияға дейінгі кезеңде жазылған еңбектер", "Халық ауыз әдебиетінің шығармалары", "ХХ ғасырдың 30-80 жылдарындағы (советтік кезеңдегі) зерттеулер", "Қазіргі заманғы авторлардың еңбектері", "Мемлекеттік мекемелердің іс жүргізу құжаттары"], a: 0 },
+            { id: 3, q: "Ш. Уәлихановтың өмірі мен қызметі жөнінде мәлімет беретін әдебиеттің екінші тобына не жатады?", o: ["Мемлекеттік мекемелердің іс жүргізу құжаттары", "Халық ауыз әдебиетінің шығармалары", "1917 жылғы революцияға дейінгі кезеңде жазылған еңбектер", "ХХ ғасырдың 30-80 жылдарындағы (советтік кезеңдегі) зерттеулер", "Қазіргі заманғы авторлардың еңбектері"], a: 3 },
+            { id: 4, q: "Ш. Уәлихановтың өмірі мен қызметі жөнінде мәлімет беретін әдебиеттің үшінші тобын құрайды:", o: ["1917 жылғы революцияға дейінгі кезеңде жазылған еңбектер", "ХХ ғасырдың 30-80 жылдарындағы (советтік кезеңдегі) зерттеулер", "Қазіргі заманғы авторлардың еңбектері", "Халық ауыз әдебиетінің шығармалары", "Мемлекеттік мекемелердің іс жүргізу құжаттары"], a: 2 },
+            { id: 5, q: "Ш. Уәлихановтың шығармаларының жинағы алғаш рет қай жылы басылып шығарылды?", o: ["1900 жылы", "1901 жылы", "1902 жылы", "1903 жылы", "1904 жылы"], a: 4 },
+            { id: 6, q: "Ш. Уәлиханов туралы бірнеше очерктер мен естеліктер жазған этнограф, саяхатшы және қоғам қайраткерін көрсетіңіз.", o: ["А. фон Гумбольд", "А. И. Левшин", "Г. Н. Потанин", "А. Н. Майков", "В. В. Бартольд"], a: 2 },
+            { id: 7, q: "Ш. Уәлихановтың алғашқы шығармалар жинағына алғы сөз жазған шығыстанушы ғалымды көрсетіңіз.", o: ["Н. И. Веселовский", "П. П. Семёнов-Тян-Шанский", "Н. М. Ядринцев", "Г. Н. Потанин", "Е. П. Ковалевский"], a: 0 },
+            { id: 8, q: "1914 жылы «Қазақ» газетінде жарияланған «Шоқан Шыңғысұлы Уәлихан» атты мақаланың авторын көрсетіңіз.", o: ["Орынбай Бертағыұлы", "Санжар Асфендияров", "Ахмет Байтұрсынов", "Міржақып Дулатов", "Смағұл Сәдуақасов"], a: 3 },
+            { id: 9, q: "Хадиша Айдарованың 1947 жылы жарық көрген кітабын көрсетіңіз.", o: ["«Шоқан және өнер»", "«Шоқан және Манас»", "«Шоқан Уәлиханов – филолог»", "«Шоқан Уәлиханов. Мақалалар. Хаттар»", "«Шоқан Уәлиханов және орыс әдебиеті»"], a: 3 },
+            { id: 10, q: "«Ш.Ш. Уәлихановтың өмірі мен қызметі» атты очерктің авторын көрсетіңіз.", o: ["Әлкей Марғұлан", "Мұхтар Әуезов", "Хадиша Айдарова", "Рамазан Сүлейменов", "Салық Зиманов"], a: 1 },
+            { id: 11, q: "Ш. Уәлихановтың шығармалар жинағының бес томдығы алғаш рет қай жылдары шығарылды?", o: ["1945-1947 жж.", "1946-1958 жж.", "1961-1972 жж.", "1984-1985 жж.", "2000-2010 жж."], a: 2 },
+            { id: 12, q: "Ш. Уәлихановтың көркем әдебиеттегі бейнесі қай шығармада сомдалды?", o: ["М. Әуезов. «Қилы заман».", "Ә. Кекілбаев. «Үркер».", "С. Мұқанов. «Аққан жұлдыз».", "Ғ. Мүсірепов. «Оянған өлке».", "С. Ерубаев. «Менің құрдастарым»."], a: 2 },
+            { id: 13, q: "Ш. Уәлихановтың эпистолярлық мұрасына не жатады?", o: ["Ғылыми зерттеу еңбектері", "Географиялық карталары", "Саяхаттары барысында жазған күнделіктері", "Ғалымдарға, достарына, туыстарына жазған хаттары", "Салған суреттері"], a: 3 },
+            { id: 14, q: "1987 жылы жарық көрген «Шоқан Уәлиханов – филолог» атты еңбектің авторын көрсетіңіз.", o: ["И. Стрелкова", "И. Ерофеева", "Ш. Сәтбаева", "Н. Бекмаханова", "К. Хафизова"], a: 2 },
+            { id: 15, q: "Қ.Қ. Әбуевтің Шоқан Уәлихановқа арналған еңбегін көрсетіңіз.", o: ["«Шоқан және өнер»", "«Шоқан және Манас»", "«Шоқан Уәлиханов – филолог»", "«Шоқан Уәлихановтың тағдыры мен мұрасы»", "«Шоқан Уәлиханов және оның замандастары»"], a: 4 },
+            { id: 16, q: "1985 жылы түсірілген «Шоқан Уәлиханов» атты фильмде Шоқанның рөлінде ойнаған актерді анықтаңыз.", o: ["Асанәлі Әшімов", "Әнуарбек Молдабеков", "Әнуар Боранбаев", "Сағи Әшімов", "Мәжит Бегалин"], a: 3 },
+            { id: 17, q: "Академик Ә.Х. Марғұланның пікірінше, Шоқан Уәлиханов қай жерде дүниеге келді?", o: ["Омбыда", "Құсмұрында", "Сырымбетте", "Көкшетауда", "Алтынемелде"], a: 1 },
+            { id: 18, q: "Қ.Қ. Әбуевтің пікірінше, Шоқан Уәлихановтың туған жері:", o: ["Баянауыл", "Сырымбет", "Құсмұрын", "Қызылағаш", "Күнтимес"], a: 4 },
+            { id: 19, q: "Ш. Уәлиханов салған картада «біздің үй» деп көрсетілген, Уәлихановтардың қыстауы қалай аталды?", o: ["Қызылағаш", "Сырымбет", "Аманқарағай", "Құсмұрын", "Күнтимес"], a: 1 },
+            { id: 20, q: "Ш. Уәлихановтың өмір сүрген жылдарын көрсетіңіз.", o: ["1830-1860 жж.", "1830-1865 жж.", "1835-1860 жж.", "1835-1865 жж.", "1831-1861 жж."], a: 3 },
+            { id: 21, q: "Шоқан Шыңғысұлы Уәлихановтың шын есімін көрсетіңіз.", o: ["Ханқожа", "Мұхаммед-Ханафия", "Мұхамедия", "Әбілмақыжан", "Ибрагим"], a: 1 },
+            { id: 22, q: "Ш. Уәлихановтың әжесі Айғаным Сарғалдаққызының қонысы қай жерде орналасты?", o: ["Аманқарағайда", "Сырымбетте", "Құсмұрында", "Бурабайда", "Алтынемелде"], a: 1 },
+            { id: 23, q: "Ш. Уәлихановтың арғы атасын көрсетіңіз.", o: ["Әбілқайыр", "Абылай", "Бөкей", "Шорман", "Мұса"], a: 1 },
+            { id: 24, q: "Шоқанның балалық шағында оған рухани тәрбие берген әжесі:", o: ["Сайман", "Айғаным", "Зере", "Зейнеп", "Айсары"], a: 1 },
+            { id: 25, q: "Шоқанның әкесі Шыңғыс Уәлиханов 1834 жылы Аманқарағай (Құсмұрын) округінде қандай қызметке сайланды?", o: ["Аға сұлтан", "Болыс басқарушы", "Сот заседателі", "Салық жинаушы", "Губернатордың көмекшісі"], a: 0 },
+            { id: 26, q: "Ш. Уәлихановтың анасы Зейнеп Шорманқызының туған жерін анықтаңыз.", o: ["Омбы", "Қарқаралы", "Баянауыл", "Көкшетау", "Жетісу"], a: 2 },
+            { id: 27, q: "«Соңғы қырғыз ханзадасының киіз үйінде (Көкшетау уезіне барған сапардан)» атты мақаланың авторын көрсетіңіз.", o: ["Мұса Шорманов", "Әубәкір Диваев", "М.М. Красовский", "Г.Н. Потанин", "Т.Г. Шевченко"], a: 3 },
+            { id: 28, q: "Ш. Уәлиханов білім алған оқу орны қалай аталды?", o: ["Сібір казак әскери училищесі", "Сібір кадет корпусы", "Неплюев кадет корпусы", "Семей медресесі", "Орынбор шекаралық комиссиясы жанындағы мектеп"], a: 1 },
+            { id: 29, q: "Ш. Уәлиханов Сібір кадет корпусында қай жылдары оқыды?", o: ["1837-1843 жж.", "1839-1845 жж.", "1843-1849 жж.", "1845-1851 жж.", "1847-1853 жж."], a: 4 },
+            { id: 30, q: "Сібір кадет корпусы қай қалада орналасты?", o: ["Петербургте", "Қазанда", "Томскіде", "Орынборда", "Омбыда"], a: 4 },
+            { id: 31, q: "Сібір кадет корпусының негізі қай жылы қаланды?", o: ["1813 жылы", "1815 жылы", "1816 жылы", "1817 жылы", "1820 жылы"], a: 0 },
+            { id: 32, q: "Кадет корпусында Шоқан қай бөлімге қабылданды?", o: ["Ротаға", "Эскадронға", "Артиллерия бөліміне", "Дайындық сыныбына", "Шығыс тілдері бөліміне"], a: 1 },
+            { id: 33, q: "Кадет корпусында оқыған кезінде Шоқанға әсер еткен орыс әдебиетінің мұғалімін көрсетіңіз.", o: ["И. В. Ждан-Пушкин", "П. В. Гонсевский", "А. И. Сулоцкий", "Е. И. Старков", "Н. Ф. Костылецкий"], a: 4 },
+            { id: 34, q: "И.В. Ждан-Пушкин қандай қызмет атқарды?", o: ["Батыс Сібір генерал-губернаторы", "Омбы облысының басшысы", "Сібір кадет корпусының сынып инспекторы", "Шығыстанушы ғалым", "Сібір кадет корпусында орыс әдебиетінің оқытушысы"], a: 2 },
+            { id: 35, q: "Шығыс елдерінің тарихын, тілдерін, әдебиетін, өнерін, философиясын зерттейтін ғылыми пәндердің жиынтығы, бұл –", o: ["Антропология", "Ономастика", "Орнитология", "Ориенталистика", "Риторика"], a: 3 },
+            { id: 36, q: "Г.Н. Потаниннің айтуынша, жас кадет Шоқан қандай саяхатшылардың еңбектерін қызығушылықпен оқыды?", o: ["Плано Карпинидің, Марко Полоның", "Ремезовтің, Дженкинсонның", "Палластың, Рычковтың", "Андреевтің, Левшиннің", "Мессершмидтің, Страленбергтің"], a: 2 },
+            { id: 37, q: "Ш. Уәлиханов алғаш ғылыми және әдеби байланыс орнатқан шығыстанушы ғалымды көрсетіңіз.", o: ["И. Н. Березин", "Н. И. Веселовский", "В. В. Григорьев", "В. В. Бартольд", "В. В. Вельяминов-Зернов"], a: 0 },
+            { id: 38, q: "Ш. Уәлиханов 1851 жылы Обаған өзені бойында қай жырды жазып алды?", o: ["«Манас»", "«Қозы Көрпеш – Баян сұлу»", "«Абылай туралы жыр»", "«Қобыланды батыр»", "«Ер Тарғын»"], a: 1 },
+            { id: 39, q: "Ш. Уәлихановтың 1852 жылы жазған алғашқы ғылыми-зерттеу жұмысын көрсетіңіз.", o: ["«Профессор И.Н. Березиннің «Хан жарлықтары» кітабына ескертулер»", "«Ыстықкөл сапарының күнделігі»", "«Ұлы жүз қырғыз-қайсақтары туралы»", "«А.И. Левшиннің қырғыз-қайсақ ордаларының сипаттамасы еңбегінің үшінші бөліміне ескертулер»", "«XVIII ғасырдағы батырлар туралы тарихи аңыздар»"], a: 0 },
+            { id: 40, q: "«Профессор Березинге хат» атты мақаласында Шоқан Уәлиханов «Ақ Орда», «Көк Орда» деген сөздерге қандай мағына берді?", o: ["Мемлекет атауы", "Жер атауы", "Әскери-саяси одақ", "Ханның резиденциясы, негізгі мекені", "Мемлекеттің оң және сол қанаттары"], a: 3 },
+            { id: 41, q: "Ш. Уәлихановтың «Профессор Березинге хат» мақаласында Касимов ханы болған қай қазақ сұлтаны туралы мәлімет берілген?", o: ["Ондан", "Ораз Мұхаммед", "Жалым", "Көшім", "Ұлық Мұхаммед"], a: 1 },
+            { id: 42, q: "1854 жылы Ш. Уәлиханов Батыс Сібірдің қай генерал-губернаторының әкімшілік аппаратында қызмет етті?", o: ["Г. Х. Гасфорт", "П. М. Капцевич", "П. Д. Горчаков", "А. О. Дюгамель", "Г. А. Колпаковский"], a: 0 },
+            { id: 43, q: "Корнет Шоқан Уәлиханов қай әскердің құрамына қызметке тағайындалды?", o: ["Сібір шептік казак әскері", "Орынбор казак әскері", "Лейб-гвардиялық казак полкі", "Жетісу казак әскері", "Дон казак әскері"], a: 0 },
+            { id: 44, q: "Батыс Сібір генерал-губернаторлығының орталығы 1839 жылдан бастап қай қалада орналасты?", o: ["Томскіде", "Семейде", "Тобылда", "Иркутскіде", "Омбыда"], a: 4 },
+            { id: 45, q: "Батыс Сібір генерал-губернаторының әкімшілігінде Ш. Уәлиханов қандай қызмет атқарды?", o: ["Сібір қазақтары облысы басшысының көмекшісі", "Экономикалық сұрақтар бөлімінің басшысы", "Картограф-зерттеуші", "Шығыс тілдерінің аудармашысы", "Батыс Сібір генерал-губернаторының адъютанты"], a: 4 },
+            { id: 46, q: "1854 жылы Ш. Уәлиханов Омбыда қай жазушымен танысты?", o: ["А.Н. Майковпен", "Ф.М. Достоевскиймен", "В.В. Крестовскиймен", "Л.Н. Толстоймен", "И.С. Тургеневпен"], a: 1 },
+            { id: 47, q: "Достоевский 1856 жылғы 14 желтоқсандағы хатында Шоқанға қандай кеңес берді?", o: ["Дала өлкесі туралы мақала жазу", "Қазан университетіне оқуға түсу", "«Манас» эпосын толық аудару", "Әскери қызметтен дереу кету", "Қашғарға консул болып бару"], a: 0 },
+            { id: 48, q: "Ш. Уәлиханов пен Ф.М. Достоевскийдің ескерткіші қай қалада орналасқан?", o: ["Санкт-Петербургте", "Алматыда", "Семейде", "Павлодарда", "Аягөзде"], a: 2 },
+            { id: 49, q: "Ш. Уәлиханов пен Ф.М. Достоевскийдің арасындағы қанша хат сақталған?", o: ["Шоқанның екі хаты, Достоевскийдің екі хаты", "Шоқанның бір хаты, Достоевскийдің төрт хаты", "Шоқанның төрт хаты, Достоевскийдің бір хаты", "Шоқанның он хаты, Достоевскийдің бес хаты", "Ешқандай хат сақталмаған"], a: 2 },
+            { id: 50, q: "1854 жылы Алатаудың етегінде салына бастаған бекіністі көрсетіңіз.", o: ["Аягөз", "Әулиеата", "Қапал", "Верный", "Зайсан"], a: 3 },
+            { id: 51, q: "1855 жылы Ш. Уәлиханов қай аймақтарға барды?", o: ["Құлжаға", "Қашғарияға", "Жоңғарияға, Ыстықкөлге", "Жетісуға, Орталық Қазақстанға және Тарбағатайға", "Петербургке"], a: 3 },
+            { id: 52, q: "Ш. Уәлихановтың қазақтардың ежелгі діни наным-сенімдері, олармен байланысты әдет-ғұрыптар және аңыздар туралы мәлімет беретін еңбегін көрсетіңіз.", o: ["«Іле өлкесінің географиялық очеркі»", "«Егіншілік туралы»", "«Тәңірі (Құдай)»", "«Қырғыз-қайсақтардың молалары және көне ескерткіштер туралы»", "«Ұлы жүз қырғыз-қайсақтары туралы»"], a: 2 },
+            { id: 53, q: "Ш. Уәлиханов өзінің «Тәңірі (Құдай)» мақаласында бақсылардың ішіндегі атақтысы деп кім туралы жазды:", o: ["Шүмен", "Көкаман", "Қойлыбай", "Нәдір Шолақ", "Ер Шойлан"], a: 2 },
+            { id: 54, q: "«Тәңірі (Құдай)» мақаласында көшпенділердің төрт түлікке байланысты әр түрлі ырымдары жазылған. Солардың бірі бойынша, егер адам түнде сиырды кездестірсе, не істеуі тиіс:", o: ["Тиіспеуі керек", "Қыл жұлып алуы", "Сілекейін алуы", "Қамшымен тартып жіберуі", "Жақсы ырымға жоруы"], a: 3 },
+            { id: 55, q: "Ш. Уәлихановтың «Егіншілік туралы» мақаласында айтылған, Ұлы жүзде көбінесе егілетін дақыл түрі:", o: ["Арпа", "Бидай", "Жүгері", "Қарақұмық", "Тары"], a: 4 },
+            { id: 56, q: "1856 жылы Ш. Уәлихановтың өмірі мен қызметінде қандай маңызды оқиға болды?", o: ["Кадет корпусындағы оқуын аяқтады", "Батыс Сібір әкімшілігіне қызметке алынды", "Ыстықкөл экспедициясына қатысты", "Қашғарияға барды", "Орыс географиялық қоғамының мүшесі болып қабылданды"], a: 2 },
+            { id: 57, q: "1856 жылғы Ыстықкөл экспедициясының негізгі мақсаты қандай болды?", o: ["Қашғарға сауда керуенін жеткізу", "Құлжада сауда келіссөздерін жүргізу", "Бұғы руынан ант қабылдау және Ыстықкөлді топографиялық түсіру", "Верный бекінісінің негізін қалау", "Шәуешектегі факторияны қалпына келтіру"], a: 2 },
+            { id: 58, q: "Ш. Уәлиханов қай көлді топографиялық жағынан түсіру жұмысына қатысты?", o: ["Арал теңізін", "Балқаш көлін", "Зайсан көлін", "Ыстықкөлді", "Алакөлді"], a: 3 },
+            { id: 59, q: "Ш. Уәлихановтың анықтауы бойынша, қытайлар мен қалмақтар қай халықты «бурут» деп атаған?", o: ["Қазақтарды", "Қырғыздарды", "Ұйғырларды", "Дүнгендерді", "Қоқандықтарды"], a: 1 },
+            { id: 60, q: "Ш. Уәлихановтың анықтауы бойынша, қырғыздардың алғашқы Отаны болып табылатын жер:", o: ["Тянь-Шань таулары", "Енисей өзені бойы", "Шығыс Түркістан", "Алтай мен Хангай таулары", "Солтүстік Монғолия"], a: 0 },
+            { id: 61, q: "Ш. Уәлиханов бұғы руының манабы Боранбай Бекмұратовтың ауылында қонақ болғаны туралы қай еңбегінде жазды?", o: ["«XVIII ғасыр батырлары туралы тарихи аңыздар»", "«Ыстықкөл сапарының күнделігі»", "«Іле өлкесінің географиялық очеркі»", "«Ұлы жүз қазақтарының аңыз-әңгімелері»", "«Қырғыздар туралы жазбалар»"], a: 1 },
+            { id: 62, q: "1857 жылдың аяғында Ш. Уәлиханов қай жерге екінші рет барды?", o: ["Қашғарияға", "Құлжа өңіріне", "Алатау қырғыздарының жеріне", "Тарбағатайға", "Орталық Қазақстанға"], a: 2 },
+            { id: 63, q: "Ш. Уәлиханов зерттеген қырғыз халқының ірі эпостық шығармасын көрсетіңіз.", o: ["«Абылай туралы жыр»", "«Орақтың жырлағаны»", "«Манас»", "«Едіге»", "«Қырғыздардағы шамандықтың қалдықтары»"], a: 2 },
+            { id: 64, q: "Ш. Уәлиханов «Манас» жырын алғаш рет қашан және қай жерде естіді?", o: ["1857 жылы Құлжада", "1858 жылы Қашғарда", "1856 жылы Верный бекінісінде", "1856 жылы Түп өзені бойында", "1855 жылы Қапалда"], a: 3 },
+            { id: 65, q: "Ш. Уәлиханов жазып алған «Манас» эпосының үзіндісін көрсетіңіз.", o: ["«Тәңірі (Құдай)»", "«Көкетай ханның қазасы және оның асы»", "«Қырғыздар туралы жазбалар»", "«Шона батыр (XVIII ғасырдың авантюристі)»", "«Қонтайшы туралы»"], a: 1 },
+            { id: 66, q: "Шоқан қырғыз халқының «Манас» эпосын қандай шығармамен салыстырды?", o: ["«Махабхаратамен»", "«Роланд туралы жырмен»", "«Илиадамен»", "«Шахнамамен»", "«Калеваламен»"], a: 2 },
+            { id: 67, q: "Ш. Уәлиханов «Манастың» екінші бөлімі – «Семетейді» қалай атады?", o: ["Дала «Илиадасы»", "Бурут «Одиссеясы»", "Қырғыз «Шахнамесі»", "Тау «Эддасы»", "Түркі «Калеваласы»"], a: 1 },
+            { id: 68, q: "Ш. Уәлихановтың пікірінше, «Манас» жыры қай кезеңге жатады?", o: ["Ежелгі дәуірге", "Түрік кезеңіне", "Моңғол кезеңіне", "Ноғай кезеңіне", "Қазақ хандықтары кезеңіне"], a: 3 },
+            { id: 69, q: "Ш. Уәлиханов жазып алған «Манас» жыры үзіндісінің мәтіні жарияланған, академик Ә.Х. Марғұланның кітабын көрсетіңіз.", o: ["«Ш. Уәлиханов. Таңдамалы шығармалар»", "«Уәлиханов»", "«Шоқан және Манас»", "«Ш. Уәлиханов - филолог»", "«Ш. Уәлиханов және оның замандастары»"], a: 2 },
+            { id: 70, q: "«Қырғыздар туралы жазбаларда» қара қырғыздардың ең бай руы деп көрсетілген:", o: ["Бұғы", "Сарыбағыш", "Шоңбағыш", "Солты", "Саяқ"], a: 0 },
+            { id: 71, q: "Шоқан Уәлихановтың айтуынша, 1856 жылы Ресей билігін мойындаған бұғы руының манабы:", o: ["Орман", "Жантай", "Боранбай", "Сартай", "Тоқтағұл"], a: 2 },
+            { id: 72, q: "«Ыстықкөл сапарының күнделігінде» Аягөз өзенінің оң жағалауындағы қандай ескерткіш сипатталған?", o: ["Айша бибі кесенесі", "Тамғалытас", "Алмалық қаласының қирандылары", "Қозы Көрпеш пен Баян сұлудың мазары", "Жұбан ана мазары"], a: 3 },
+            { id: 73, q: "Ш. Уәлиханов қатысқан Құлжаға сапардың басты мақсаты қандай болды?", o: ["Құлжа арқылы Қашғарияға аттану", "Құлжаның тарихын зерттеу", "Этнографиялық мәліметтер жинау", "Әскери-ғылыми барлау жасау", "Ресей мен Қытай арасындағы сауда қатынастарын қалпына келтіру"], a: 4 },
+            { id: 74, q: "Ш. Уәлихановтың Құлжаға сапары қай жылы жасалды?", o: ["1856 жылы", "1857 жылы", "1858 жылы", "1855 жылы", "1859 жылы"], a: 0 },
+            { id: 75, q: "Құлжа қаласы қай өңірде орналасқан?", o: ["Моңғолияда", "Батыс Қытайда", "Қырғызстанда", "Жетісуда", "Шығыс Қытайда"], a: 1 },
+            { id: 76, q: "Ш. Уәлихановтың мәліметінше, қытайлар Құлжа қаласының негізін қай жылы қалаған?", o: ["1644", "1723", "1758", "1764", "1826"], a: 3 },
+            { id: 77, q: "Шетел саудагерлерінің басқа мемлекеттің немесе отар елдің территориясында құрған сауда қонысы, бұл –", o: ["Форт", "Фактория", "Консулдық", "Хутор", "Станица"], a: 1 },
+            { id: 78, q: "1854 жылы Шәуешекте қандай оқиға болды?", o: ["Келісімшарт жасалды", "Қоныс аудару болды", "Қала салынды", "Сауда орындары ашылды", "Факториялар өртелді"], a: 4 },
+            { id: 79, q: "Ш. Уәлихановтың Құлжаға сапары кезінде сол жердегі ресейлік консулды анықтаңыз.", o: ["М. Хоментовский", "М. Перемышельский", "П. Семёнов", "И. Захаров", "И. Ибрагимов"], a: 3 },
+            { id: 80, q: "Ш. Уәлихановтың Құлжаға сапары кезінде жазған еңбегін көрсетіңіз.", o: ["«Іле өлкесінің географиялық очеркі»", "«Қырғыздар туралы жазбалар»", "«Қытай империясының батыс өлкесі және Құлжа қаласы»", "«Жоңғария очерктері»", "«Батыс Қытайдағы дүнгендер көтерілісі»"], a: 2 },
+            { id: 81, q: "«Құлжа сапарының күнделігінде» Ш. Уәлиханов ұйғырлардың жағдайын қалай сипаттады?", o: ["Тәуелсіз", "Ауқатты", "Тәуелді", "Мықты", "Әскери міндетті"], a: 2 },
+            { id: 82, q: "Келіссөздер нәтижесінде Қытай үкіметі шығынды қандай мөлшерде және немен өтеуге келісті?", o: ["18 545 күміс сом", "300 мың пұт мақта", "50 мың жылқы", "1 000 түйе", "120 000 цзин шай"], a: 4 },
+            { id: 83, q: "1845 жылы негізі қаланған, Ш. Уәлиханов мүшесі болған ғылыми қоғамдық ұйымды көрсетіңіз.", o: ["Петрашевшілер үйірмесі", "Орыс географиялық қоғамы", "«Жер және еркіндік»", "Әдебиетшілер одағы", "Тарихи-этнографиялық қоғам"], a: 1 },
+            { id: 84, q: "Қай жылы Ш. Уәлиханов Орыс географиялық қоғамының мүшесі болып қабылданды?", o: ["1854 жылы", "1855 жылы", "1856 жылы", "1857 жылы", "1858 жылы"], a: 3 },
+            { id: 85, q: "Ш. Уәлихановты Орыс географиялық қоғамының мүшелігіне қабылдауды ұсынған географ ғалымды көрсетіңіз.", o: ["П. П. Семёнов-Тян-Шанский", "А. И. Левшин", "Н. И. Веселовский", "Н. М. Ядринцев", "Г. Н. Потанин"], a: 0 },
+            { id: 86, q: "Төмендегі еңбектердің қайсы Ш. Уәлихановтың еңбегі болып табылмайды?", o: ["«Қырғыздар туралы жазбалар»", "«Іле өлкесінің географиялық очеркі»", "«Ұлы жүз қырғыз-қайсақтары туралы»", "«Тәңірі (Құдай)»", "«Шығыс тарихшыларының кітапханасы»"], a: 4 },
+            { id: 87, q: "1858-1859 жылдары Ш. Уәлиханов қай өңірге барды?", o: ["Орталық Қазақстанға", "Тарбағатайға", "Ыстықкөлге", "Құлжаға", "Қашғарияға"], a: 4 },
+            { id: 88, q: "Шығыс Түркістан аймағының жергілікті халықтарын көрсетіңіз.", o: ["Ұйғырлар, дүнгендер", "Қалмақтар, қырғыздар", "Монғолдар, буруттар", "Өзбектер, сарттар", "Тәжіктер, парсылар"], a: 0 },
+            { id: 89, q: "Ш. Уәлихановтың Қашғарияға сапарын ұйымдастырған, Ресей Сыртқы істер министрлігі Азиялық департаментінің басшысын көрсетіңіз.", o: ["Г.Х. Гасфорт", "К.К. Гутковский", "Е.П. Ковалевский", "А.Н. Бекетов", "М. Хоментовский"], a: 2 },
+            { id: 90, q: "Қашғарияға бару неліктен қауіпті болды?", o: ["Қарақшылар шабуылының болуына байланысты", "Жұқпалы аурулар болуынан", "Еуропалықтар үшін тыйым салынғандықтан", "Климаты қолайсыз болғандықтан", "Жергілікті халықтар қарсы болғандықтан"], a: 2 },
+            { id: 91, q: "Ш. Уәлиханов Қашғар экспедициясына қандай есіммен аттанды?", o: ["Мұхаммед-Ханафия", "Мұсабай Тоқтабаев", "Әлімбай Абдиллабаев", "Уәлихан төре", "Тезек Нұралин"], a: 2 },
+            { id: 92, q: "Ш. Уәлиханов Қашғар экспедициясына кімнің бейнесінде аттанды?", o: ["Әскери қызметкердің", "Дипломаттың", "Діни қызметшінің", "Саудагердің", "Саяхатшының"], a: 3 },
+            { id: 93, q: "Шоқан Қытайдың шекаралық бекетіне жақындағанда өз күнделігін не істеді?", o: ["Өртеп жіберді", "Керуенбасына тапсырды", "Жерге көміп тастады", "Киімінің ішіне тігіп қойды", "Шабарман арқылы Верныйға жіберді"], a: 2 },
+            { id: 94, q: "1857 жылы Уәлихан төре басқарған көтеріліс қай жерде болды?", o: ["Қоқан хандығында", "Қашғарияда", "Қазақстанда", "Қырғыздар елінде", "Маньчжурияда"], a: 1 },
+            { id: 95, q: "Үндістан арқылы Қашғарияға барып, қожа Уәлихан төренің бұйрығымен өлтірілген неміс ғалымын көрсетіңіз.", o: ["Марко Поло", "Бенедикт Гоес", "Карл Риттер", "Томас Аткинсон", "Адольф Шлагинтвейт"], a: 4 },
+            { id: 96, q: "Шығыс Түркістанның (Қашғарияның) революцияға дейінгі әдебиеттерде кездесетін басқаша атауын анықтаңыз.", o: ["Кіші Бұхария", "Ұйғырстан", "Орта Азия", "Қытай Түркістаны", "Маньчжурия"], a: 0 },
+            { id: 97, q: "Берілген қалалардың қайсы Алтышаһардың құрамына кірмейтінін анықтаңыз.", o: ["Қашғар", "Ақсу", "Үш-Тұрфан", "Янысар", "Харбин"], a: 4 },
+            { id: 98, q: "Шоқан зерттеген Алтышардың («алты қала») құрамына қандай қалалар кірді?", o: ["Қашғар, Ақсу, Үш-Тұрфан, Янысар, Жаркент, Хотан", "Қоқан, Әндіжан, Наманган, Ош, Марғұлан, Ходжент", "Қашғар, Жаркент, Хотан, Лхаса, Кабул, Лахор", "Қашғар, Құлжа, Шәуешек, Үрімші, Хами, Тұрфан", "Ташкент, Түркістан, Сайрам, Шымкент, Әулиеата, Меркі"], a: 0 },
+            { id: 99, q: "Қашғария саяхатының нәтижесінде Ш. Уәлихановтың қай еңбегі жазылды?", o: ["«Іле өлкесінің географиялық очеркі»", "«Қытай империясының батыс өлкесі және Құлжа қаласы»", "«Алтышаһардың немесе Қытайдың Нан-Лу провинциясының шығысындағы алты қаланың жағдайы туралы»", "«Сахарадағы мұсылмандық туралы»", "«Сот реформасы жайында хат»"], a: 2 },
+            { id: 100, q: "«Алтышаһардың жағдайы туралы» еңбегінде Шығыс Түркістан халқының саны қанша деп көрсетілген?", o: ["180 мың адам", "250 мың адам", "360 мың адам", "450 мың адам", "580 мың адам"], a: 4 },
+            { id: 101, q: "Қашғарияда діни және саяси ықпалы күшті болған әлеуметтік топ:", o: ["Саудагерлер", "Егіншілер", "Қолөнершілер", "Қожалар", "Ақсүйектер"], a: 3 },
+            { id: 102, q: "Қашғариядағы қожалар қандай партияларға бөлінді?", o: ["Қашғарлықтар және қоқандықтар", "Қаратаулықтар және ақтаулықтар", "Шығыс және батыс", "Оңтүстік және солтүстік", "Саудагерлер және дін қызметшілері"], a: 1 },
+            { id: 103, q: "Ш. Уәлихановтың мәліметі бойынша, Қашғариядағы қытай әскерінің саны қанша болды?", o: ["5 мың адам", "50 мың адам", "100 мың адам", "15 мың адам", "1 500 адам"], a: 3 },
+            { id: 104, q: "Қашғарда болған кезінде Шоқан Уәлиханов қай тілді үйренді?", o: ["Парсы тілін", "Ұйғыр тілін", "Араб тілін", "Моңғол тілін", "Қытай тілін"], a: 1 },
+            { id: 105, q: "Шоқан Шығыс Түркістаннан қандай шығыс қолжазбаларын алып келді?", o: ["«Тазкиря-и Сұлтан Сатұқ Боғрахан», «Тазкиря-и Ходжаган»", "«Тарих-и Рашиди» және «Бабыр-нама»", "«Диуан лұғат ат-түрк» және «Оғыз-нама»", "«Шахнама» және «Құтадғу білік»", "«Зафар-нама» және «Маджму ат-таварих»"], a: 0 },
+            { id: 106, q: "Ш. Уәлихановтың Петербургке баруының себебін анықтаңыз.", o: ["Ғылыми қызметпен айналысу үшін барды", "Петербург университетіне оқуға түсу үшін барды", "Қашғар экспедициясы бойынша есеп беру үшін шақырылды", "Азиялық департаментке қызметке шақырылды", "Әкесінің тапсырмасы бойынша аттанды"], a: 2 },
+            { id: 107, q: "Ш. Уәлихановтың Петербургте болған уақытын анықтаңыз.", o: ["1855 жылдың соңы – 1856 жылдың соңы", "1857 жылдың басы – 1858 жылдың соңы", "1858 жылғы күз – 1859 жылғы көктем", "1860 жылдың басы – 1861 жылдың көктемі", "1862 жылғы жаз – 1863 жылғы күз"], a: 3 },
+            { id: 108, q: "1860 жылғы маусым айынан бастап Ш. Уәлиханов қай мекемеде жұмыс істеді?", o: ["«Демут» қонақ үйінде", "Азиялық департаментте", "Петербург университетінде", "Мылқау балаларға арналған училищеде", "«Современник» журналының редакциясында"], a: 1 },
+            { id: 109, q: "Ш. Уәлиханов Петербургте Әскери-ғылыми комитеттің тапсырмасы бойынша қандай жұмыспен айналысты?", o: ["Шежіре құрастырумен", "Музей экспонаттарын жинаумен", "Дәрістер оқумен", "Сөздіктер құрастырумен", "Карталар құрастырумен"], a: 4 },
+            { id: 110, q: "1860 жылы 4-мамырда Ш. Уәлиханов Орыс географиялық қоғамында қай ел туралы баяндама жасады?", o: ["Қазақстан", "Қытай", "Қашғария", "Қырғызстан", "Жоңғария"], a: 2 },
+            { id: 111, q: "Ш. Уәлиханов Петербургте болған кезінде тығыз байланыс орнатқан ғалым, «Орыс географиялық қоғамы жазбаларының» редакторын көрсетіңіз.", o: ["А. Н. Бекетов", "Е. П. Ковалевский", "Ф. Р. Остен-Сакен", "В. В. Григорьев", "В. П. Васильев"], a: 0 },
+            { id: 112, q: "Ш. Уәлихановтың Петербургтегі училищеде оқып, көркем қолөнер шебері атанған інісін көрсетіңіз.", o: ["Жақып", "Мақы", "Махмұт", "Сақыпкерей", "Нұрмұхаммед"], a: 1 },
+            { id: 113, q: "Шоқанның Петербургтен кетіп, қазақ даласына оралуына не себеп болды?", o: ["Әкесінің қайтыс болуы", "Басшылықпен келіспеушілігі", "Өкпе ауруы", "Саяси себептермен қызметтен кетуі", "Аға сұлтан болып тағайындалуы"], a: 2 },
+            { id: 114, q: "Шоқан Уәлиханов Петербургтен еліне оралғаннан кейін немен айналысты?", o: ["Әскери қызметпен", "Саудамен", "Фольклор жинаумен", "Өлең жазумен", "Аударма ісімен"], a: 2 },
+            { id: 115, q: "1862 жылы Ш. Уәлиханов қай округтың аға сұлтаны болып сайлану үшін өз кандидатурасын ұсынды?", o: ["Қарқаралы", "Көкшетау", "Құсмұрын", "Ақмола", "Атбасар"], a: 4 },
+            { id: 116, q: "Ш. Уәлиханов аға сұлтан сайлауына қатысуы туралы қай жазушыға жазған хатында айтты?", o: ["И. Захаровқа", "Н. Чернышевскийге", "Ф. Достоевскийге", "И. Тургеневке", "А. Майковқа"], a: 2 },
+            { id: 117, q: "Шоқан Уәлихановпен бірге сайлауға қатысып, Атбасар округінің аға сұлтаны қызметіне сайланған адам:", o: ["Ахмет Жантөрин", "Ерден Сандыбаев", "Құрымбай Қанғожин", "Көке Әлжанов", "Әбу Тоғжанов"], a: 1 },
+            { id: 118, q: "1864 жылдың басында Ш. Уәлиханов Омбыда қандай реформа бойынша комиссияның жұмысына қатысты?", o: ["Әкімшілік басқару реформасы бойынша", "Сот реформасы бойынша", "Әскери реформа бойынша", "Оқу-ағарту реформасы бойынша", "Жер-су реформасы бойынша"], a: 1 },
+            { id: 119, q: "Омбыда сот реформасы жобасын талқылау барысында Ш. Уәлиханов билер сотына қатысты қандай ұсыныс білдірді?", o: ["Билер сотын жоюды", "Билер сотын шариғат сотымен алмастыруды", "Барлық істерді округтік приказға беруді", "Дәстүрлі билер сотын сақтауды", "Дүре соғу жазасын енгізуді"], a: 3 },
+            { id: 120, q: "Ш. Уәлиханов полковник М. Черняевтің Оңтүстік Қазақстанға әскери экспедициясына қай жылы қатысты?", o: ["1861 жылы", "1862 жылы", "1863 жылы", "1864 жылы", "1865 жылы"], a: 3 },
+            { id: 121, q: "Ш. Уәлиханов 1864 жылы К.К. Гутковскийге жазған хатында М.Г. Черняевтің экспедициясына қатысу себебін қалай түсіндірген?", o: ["Қоқан хандығының тарихын зерттеу", "Дәрігерлердің кеңесін орындау", "Азиялық департаменттің бұйрығын орындау", "Туыстарына жақын болу", "Әскери шен алу"], a: 4 },
+            { id: 122, q: "Ш. Уәлиханов полковник М. Черняев экспедициясының құрамында қай бекіністі алуға қатысты?", o: ["Әулиеата", "Қапал", "Бішкек", "Перовск", "Ташкент"], a: 0 },
+            { id: 123, q: "Ш. Уәлихановтың соңғы мақаласын көрсетіңіз.", o: ["«Тәңірі (Құдай)»", "«Қазақтардағы шамандықтың қалдықтары»", "«Сот реформасы туралы хат»", "«Сахарадағы мұсылмандық туралы»", "«Батыс Қытайдағы дүнгендердің көтерілісі»"], a: 4 },
+            { id: 124, q: "Албан руы қазақтарының сұлтаны, Ш. Уәлиханов өмірінің соңғы жылын соның ауылында өткізді:", o: ["Ерден Сандыбаев", "Сыздық Кенесарин", "Қоңырқұлжа Құдаймендин", "Тезек Нұралин", "Ахмет Жантөрин"], a: 3 },
+            { id: 125, q: "Ш. Уәлиханов қай жерде дүние салды?", o: ["Ыстықкөл маңында", "Омбыда", "Қашғарияда", "Верный бекінісінде", "Алтынемел жотасының етегінде"], a: 4 },
+            { id: 126, q: "Ш. Уәлихановтың жесірі Айсарыға әмеңгерлік жолмен үйленген інісі:", o: ["Жақып", "Мақы", "Махмұт", "Қозыке", "Қоқыш"], a: 0 },
+            { id: 127, q: "Ш. Уәлихановтың қазасына байланысты Шыңғыс сұлтан мен Зейнеп ханымға көңіл айтып, жыр арнаған ақын кім?", o: ["Шөже ақын", "Арыстанбай ақын", "Орынбай Бертағыұлы", "Жанақ ақын", "Ақан сері"], a: 2 },
+            { id: 128, q: "Ш. Уәлихановтың ағартушылық дүниетанымының қалыптасуына ықпал еткен петрашевшілер үйірмесінің мүшелері кімдер?", o: ["Н.Г. Чернышевский мен Н.А. Добролюбов", "Г.Н. Потанин мен Н.М. Ядринцев", "А.И. Герцен мен Н.П. Огарев", "С.Ф. Дуров пен Ф.М. Достоевский", "Ағайынды Курочкиндер"], a: 3 },
+            { id: 129, q: "Ш. Уәлиханов өзінің әлеуметтік-саяси көзқарастары бойынша:", o: ["Самодержавиені нығайтуды қолдады", "Монархиялық билікті құлатуды жақтады", "Демократиялық өзгерістерді қолдады", "Либералдық-демократиялық реформаларға қарсы болды", "Социалистік революцияны насихаттады"], a: 2 },
+            { id: 130, q: "Шоқан Уәлиханов қоғамдық-саяси көзқарасы бойынша кім болды?", o: ["Утопист", "Консерватор", "Социалист", "Ағартушы-демократ", "Революцияшыл-демократ"], a: 3 },
+            { id: 131, q: "Шоқанның өз халықшылдығын сақтай отырып, оны еуропалық ағартушылықпен ұштастыруды армандағанын кім жазды?", o: ["А. К. Гейнс", "Ф. М. Достоевский", "Н. М. Ядринцев", "Н. Г. Чернышевский", "И. Ибрагимов"], a: 2 },
+            { id: 132, q: "Шоқан Уәлихановтың пікірінше, халықтың дұрыс дамуы үшін ең алдымен не қажет?", o: ["Прогресс", "Реформалар", "Демократия", "Еркіндік пен білім", "Материалдық көмек"], a: 3 },
+            { id: 133, q: "«Сот реформасы туралы жазбада» Ш. Уәлиханов қазақ қоғамындағы кедейлерді қалай атады?", o: ["Жатақтар", "Маргиналдар", "Дала пролетариаты", "Жалшылар", "Шаруалар"], a: 2 },
+            { id: 134, q: "Ш. Уәлиханов билер сотын сақтап қалу және оны әрі қарай жетілдіру жөніндегі ұсыныстарын қай еңбегінде жазды?", o: ["«Қазақтардағы шамандықтың қалдықтары»", "«Сот реформасы туралы жазба»", "«Даладағы мұсылмандық туралы»", "«Жоңғария очерктері»", "«Батыс Қытайдағы дүнгендердің көтерілісі»"], a: 1 },
+            { id: 135, q: "«Сот реформасы туралы жазба» еңбегінде Шоқан Уәлиханов Орта жүздің қаракесек руының қай биі туралы жазды:", o: ["Майқы би", "Торайғыр би", "Қазыбек би", "Шоң би", "Шорман би"], a: 2 },
+            { id: 136, q: "Ш. Уәлиханов сот реформасы жобасында ұсынылған қандай жазаны қазақтың дәстүрлі сот жүйесіне жат деп сынады?", o: ["Айып төлетуді", "Құн төлеуді", "Жер аударуды", "Дүре соғу арқылы жазалауды", "Малды тәркілеуді"], a: 3 },
+            { id: 137, q: "Ш. Уәлиханов мал шаруашылығын өркендетудің басты шарты деп нені санады?", o: ["Мал тұқымын сырттан әкеліп жақсартуды", "Малды тұрақты қорада бағуды", "Мал азығы қорын көбейтуді", "Отырықшы шаруашылыққа көшуді", "Маусымдық жайылымдарды дұрыс таңдауды"], a: 3 },
+            { id: 138, q: "Шоқан Уәлиханов қандай шығыстанушылардың еңбектерін білді?", o: ["И. Кириллов, В. Татищев", "Н. Бичурин, И. Березин", "П. Лерх, В. Радлов", "В. Бартольд, А. Вамбери", "Зия Гөкалып, Заки Валиди"], a: 1 },
+            { id: 139, q: "Ш. Уәлиханов «...ортаазиялық көшпелілердің тарихы жөніндегі еңбектері әрқашан құнды болатын әрі құрмет тұтқан ғалымымыз» деп кімді атады?", o: ["И.Н. Березинді", "Н.Я. Бичуринді", "А.И. Левшинді", "В.В. Григорьевті", "И.Э. Фишерді"], a: 2 },
+            { id: 140, q: "«Қырғыз-қазақ немесе қырғыз-қайсақ ордалары мен далаларының сипаттамасы» атты еңбектің авторын көрсетіңіз.", o: ["Н.Я. Бичурин", "В.П. Васильев", "В.В. Вельяминов-Зернов", "А.К. Казембек", "А.И. Левшин"], a: 4 },
+            { id: 141, q: "Халықтың қалыптасу және даму процесі дегеніміз, бұл –", o: ["Генеалогия", "Социогенез", "Техногенез", "Антропогенез", "Этногенез"], a: 4 },
+            { id: 142, q: "«Ориенталистика» дегеніміз, бұл –", o: ["Еуропацентризм", "Қытайтану", "Халық шығармашылығы", "Шығыстану", "Жаратылыстану"], a: 3 },
+            { id: 143, q: "Шоқан Уәлиханов қандай түркі халықтарын зерттеді?", o: ["Қазақ, қырғыз, ұйғыр", "Татар, башқұрт", "Түрік, әзербайжан", "Өзбек, қарақалпақ", "Қырымшақ, ноғай, балқар"], a: 0 },
+            { id: 144, q: "«Тараншы» сөзінің мағынасы қандай және ол кімдерге қатысты қолданылған?", o: ["«Көшпенділер» – Мұзарт тауының етегіндегі тайпалар", "«Егіншілер» – Іле өзені бойындағы ұйғырлар", "«Саудагерлер» – Қашғар тұрғындары", "«Таулықтар» – Батыс Памир халқы", "«Жауынгерлер» – доландар"], a: 1 },
+            { id: 145, q: "Шоқан Уәлиханов батыстық еуропацентризмге қалай қарады?", o: ["Қажет деп санады", "Қажет емес деді", "Сыни тұрғыдан қарады", "Қолдады", "Немқұрайлы қарады"], a: 2 },
+            { id: 146, q: "Ш. Уәлиханов Еуропада көшпелі халықтар туралы қалыптасқан «жабайы варварлар» деген түсінікті қай еңбегінде сынға алды?", o: ["«Жоңғария очерктері»", "«Қырғыздар туралы жазбалар»", "«Абылай»", "«Оңтүстік Сібір тайпаларының тарихы бойынша жазбалар»", "«Көне грамоталар туралы»"], a: 1 },
+            { id: 147, q: "Шоқан Уәлиханов Шығыс елдерін зерттеу үшін қандай деректерді пайдалануды ұсынды?", o: ["Археологиялық деректерді", "Карталарды", "Архив құжаттарын", "Ауыз әдебиеті шығармаларын", "Тарихи ескерткіштерді"], a: 3 },
+            { id: 148, q: "Ш. Уәлиханов Тоқтамыс ханның Ягайлоға жазған хаты туралы қандай қорытынды жасады?", o: ["Араб тілінде жазылған", "Парсы тілінде жазылған", "Моңғол тілінде жазылған", "Шағатай тілінде араб жазуымен жазылған", "Көне түркі тілінде ұйғыр жазуымен жазылған"], a: 4 },
+            { id: 149, q: "Ш. Уәлиханов зерттеген жоңғар, қытай билеушілерінің қазақ сұлтандары мен хандарына жолдаған грамоталары нешінші ғасырларға жатады?", o: ["XIV-XV ғасырларға", "XV-XVI ғасырларға", "XVI-XVII ғасырларға", "XVII-XVIII ғасырларға", "XVIII ғ. - XIX ғ. басына"], a: 4 },
+            { id: 150, q: "Ш. Уәлихановтың «Көне грамоталар туралы» қолжазбасында сипатталған грамоталардың сары түсті материалға жазылу себебі неде?", o: ["Сары түс – Цин әулетінің билік нышаны", "Сары түс – қағаз өндірісінің ерекшелігі", "Сары түс – ислам дінінің нышаны", "Сары түс – жоңғар қонтайшыларының нышаны", "Сары түс – тархандық грамоталардың белгісі"], a: 0 },
+            { id: 151, q: "Шоқан Уәлиханов зерттеген қытай грамоталарында ненің суреті бейнеленген?", o: ["Самұрық", "Қыран", "Аю", "Арыстан", "Айдаһар"], a: 4 },
+            { id: 152, q: "Шоқан Уәлиханов зерттеген қытай грамоталардың маңызы неде?", o: ["Тарихи және саяси", "Көркем әдеби", "Әлеуметтік-экономикалық", "Қоғамдық", "Мәдени-ағартушылық"], a: 0 },
+            { id: 153, q: "Ш. Уәлихановтың ортағасырлық түркі-қыпшақ деректері материалдарының негізінде жазған еңбегін көрсетіңіз.", o: ["«Тәңірі (Құдай)»", "«Қырғыздардағы шамандықтың қалдықтары»", "«Қырғыз [қазақ] шежіресі»", "«Абылай»", "«Сахарадағы мұсылмандық туралы»"], a: 2 },
+            { id: 154, q: "Ш. Уәлиханов қандай еңбектерден алынған үзінділер негізінде «Қырғыз [қазақ] шежіресі» еңбегін құрастырды?", o: ["«Бабыр-нама» мен «Тарих-и Рашиди»", "«Жамиғ ат-тауарих» пен «Хан жарлықтары»", "Сюань-Цзанның еңбектері", "«Тазкират ходжаган»", "«Шайбани-нама» мен Әбілғазының «Түрік шежіресі»"], a: 1 },
+            { id: 155, q: "Ш. Уәлиханов қытай деректерін негізінен кімнің аудармалары арқылы пайдаланды?", o: ["И.Н. Березиннің", "В.В. Вельяминов-Зерновтың", "Н.Я. Бичуриннің", "А.К. Казем-Бектің", "И.Э. Фишердің"], a: 2 },
+            { id: 156, q: "Адамның табиғи және мәдени ортада пайда болуын, дамуын, өмір сүруін зерттеумен айналысатын ғылым:", o: ["Археология", "Антропология", "Этнография", "Ориенталистика", "Синология"], a: 1 },
+            { id: 157, q: "Қытайтанумен айналысатын ғалым, бұл –", o: ["Түрколог", "Семитолог", "Синолог", "Палеограф", "Медиевист"], a: 2 },
+            { id: 158, q: "Ш. Уәлихановтың пікірінше, қазақ халқының қалыптасу процесі аяқталды:", o: ["XIII ғасырда", "XIV ғасырда", "XV ғасырда", "XVI ғасырда", "XVII ғасырда"], a: 3 },
+            { id: 159, q: "Ш. Уәлихановтың қай еңбегінде тарихи-этнографиялық материалмен қатар, Орта Азия халықтарының антропологиялық ерекшеліктері туралы мәлімет берілген?", o: ["«Тарих-и Рашидиден үзінді»", "«Қырғыз [қазақ] шежіресі»", "«Жоңғария очерктері»", "«Шона батыр (XVIII ғасырдың авантюристі)»", "«Қазақтардың қару-жарақтары»"], a: 2 },
+            { id: 160, q: "Ш. Уәлиханов тарихи дерек ретінде қолданған, ортағасырлық автор Қадырғали Жалайыридың шығармасын анықтаңыз.", o: ["«Жамиғ ат-тауарих»", "«Тарих-и Рашиди»", "«Түрік шежіресі»", "«Шайбани-нама»", "«Тазкиря-и Ходжаган»"], a: 0 },
+            { id: 161, q: "Ш. Уәлихановтың тарихи зерттеу әдісінің басты ерекшелігі неде?", o: ["Жазба деректерді ауызша тарихи дәстүрмен салыстыру", "Археологиялық материалдарды типологиялық жіктеу", "Антикалық авторлардың деректерін салыстыру", "Статистикалық деректерді сандық тұрғыдан талдау", "Тарихи оқиғаларды хронологиялық жүйелеу"], a: 0 },
+            { id: 162, q: "Шоқан Уәлиханов қазақтардың қалыптасуын қандай оқиғамен байланыстырды?", o: ["Моңғол шапқыншылығымен", "Алтын Орданың ыдырауымен", "Ақ Орданың құрылуымен", "Ноғай Ордасының ыдырауымен", "Қазақ-жоңғар соғыстарымен"], a: 1 },
+            { id: 163, q: "1861 жылы Петербургте құрастырылған энциклопедиялық сөздікте жарияланған Ш. Уәлихановтың мақаласын көрсетіңіз.", o: ["«Қазақтардың ежелгі замандағы қару-жарағы...»", "«Жабайы тау қырғыздары туралы»", "«Қырғыз [қазақ] шежіресі»", "«Абылай»", "«Сахарадағы мұсылмандық туралы»"], a: 3 },
+            { id: 164, q: "Ш. Уәлихановтың «Абылай» мақаласы алғаш рет қашан және қайда жарияланды?", o: ["1856 жылы «Северная пчела» газетінде", "1860 жылы Орыс географиялық қоғамының жазбаларында", "1859 жылы Омбыда шыққан жинақта", "1861 жылы Петербургте шыққан энциклопедиялық сөздікте", "1864 жылы «Иллюстрация» журналында"], a: 3 },
+            { id: 165, q: "Ш. Уәлиханов «Жоңғария очерктерінде» өз дәуіріндегі антропологиялық жіктеуге сүйене отырып, Орталық Азия халықтарын қандай топтарға бөлді?", o: ["Парсылар, моңғолдар және түріктер", "Қазақтар, қырғыздар және өзбектер", "Еуропеоидтар мен негроидтар", "Қытайлар, маньчжурлар және қалмақтар", "Арабтар, парсылар және тәжіктер"], a: 0 },
+            { id: 166, q: "Ш. Уәлиханов Қашғарияға барған жолында қай тау арқылы жүріп өтті?", o: ["Тянь-Шань", "Памир", "Алтай", "Саян", "Копетдаг"], a: 0 },
+            { id: 167, q: "Ш. Уәлиханов Қашғардан қайтар жолында биік таулы аймақта орналасқан қай көлді зерттеп, сипаттады?", o: ["Алакөл", "Ыстықкөл", "Шатыркөл", "Торайғыр", "Лобнор"], a: 2 },
+            { id: 168, q: "Шоқан Уәлиханов қай өзендерге географиялық сипаттама берді?", o: ["Сырдария, Әмудария", "Талас, Шу", "Мургаб, Зарафшан", "Арыс, Келес", "Нарын, Қарақол"], a: 1 },
+            { id: 169, q: "Ш. Уәлиханов «Тарих-и Рашиди» еңбегін зерттеу негізінде құрастырған карта:", o: ["«Іле өлкесінің батыс бөлігін алдын-ала барлау»", "«Құлжа қаласының жоспары»", "«Ыстықкөлге экспедиция нәтижелері туралы есеп беру картасы»", "«XVIII ғасырдағы қазақ даласының картасы»", "«Моғолстанның схемалық картасы»"], a: 4 },
+            { id: 170, q: "Ш. Уәлиханов Тянь-Шань жануарларын қандай биіктік белдеулер бойынша жіктеді?", o: ["Орманды, далалық және шөлді", "Мұздық, альпілік және орманды", "Таулық, жартылай таулық (субальпілік) және жазықтық", "Солтүстік, орталық және оңтүстік", "Сулы, жартылай сулы және құрғақ"], a: 2 },
+            { id: 171, q: "Шоқан Уәлиханов қандай еуропалық тілдерді оқыды?", o: ["Испан, португал тілдерін", "Поляк, литва тілдерін", "Француз, неміс тілдерін", "Ағылшын, грек тілдерін", "Финн, швед тілдерін"], a: 2 },
+            { id: 172, q: "Шоқан Уәлиханов ономастикада нені зерттеді?", o: ["Адам есімдерін", "Халық атауларын", "Жер-су атауларын", "Төрт түлік атауларын", "Елді мекен атауларын"], a: 2 },
+            { id: 173, q: "Ш. Уәлихановтың түсіндіруінше, қалмақша «Лоб-Нор» атауы нені білдіреді?", o: ["Ақ бұғы", "Сары өзен", "Аспан таулары", "Жұлдызды теңіз", "Солтүстік астана"], a: 3 },
+            { id: 174, q: "Шоқан Уәлиханов қандай әдеби тәсілдерді қолданды?", o: ["Эпитет, сатира", "Метафора", "Теңеу", "Диалог, монолог", "Романтизм"], a: 3 },
+            { id: 175, q: "Шоқан Уәлиханов батыс еуропалық әдебиеттен алынған қандай қанатты сөзді қолданды?", o: ["«Бүкіл әлем – театр, ал адамдар – актёрлер»", "«Адам еркін болып туады...»", "«Ел болам десең, бесігіңді түзе»", "«Не өмір, не өлім – мәселе осында»", "«Адамның ұлылығы – оның қалай құлағанында емес, қалай көтерілгенінде»"], a: 3 },
+            { id: 176, q: "Ш. Уәлиханов жұлдыздардың пайда болуы туралы халықтың ежелгі заманғы ұғымы мен аңыздарын қай мақаласында сипаттады?", o: ["«Тәңірі» («Құдай»)", "«Орақтың жырлағаны»", "«Қазақ халық поэзиясының түрлері туралы»", "«Қырғыздардың космологиялық түсініктері»", "«Қытай, моңғол және түркі сөздерінің сөздігі»"], a: 0 },
+            { id: 177, q: "Ш. Уәлиханов халық поэзиясының жанрлық түрлері – жыр, жоқтау, қара өлең туралы қай шығармасында жазды?", o: ["«Абылай туралы жыр»", "«Ұлы жүз қазақтарының аңыз-әңгімелері»", "«Қазақ халық поэзиясының түрлері туралы»", "«Даладағы мұсылмандық туралы»", "«Жоңғария очерктері»"], a: 2 },
+            { id: 178, q: "«Қазақ халық поэзиясының түрлері туралы» еңбегінде Ш. Уәлиханов ауызша поэтикалық өнердің жанрларын қалай жіктеді?", o: ["Жыр, жоқтау, қайым, қара өлең және өлең", "Айтыс, терме, толғау, жыр және өлең", "Ертегі, аңыз, мақал, жұмбақ және жыр", "Батырлар жыры, лиро-эпос, тарихи жыр, айтыс және терме", "Бесік жыры, жар-жар, беташар, сыңсу және жоқтау"], a: 0 },
+            { id: 179, q: "Шыңғыс пен Шоқан Уәлихановтар құрастырған «Едіге» жырының жиынтық нұсқасын 1905 жылы Петербургте кім басып шығарды?", o: ["В.М. Жирмунский", "И.Н. Березин", "Н.И. Веселовский", "Г.Н. Потанин", "П.М. Мелиоранский"], a: 4 },
+            { id: 180, q: "«Қазақ халық поэзиясының түрлері туралы» мақаласында Ш. Уәлиханов қай жыр туралы айтып, бірақ оны жазып ала алмағанына өкініш білдірді?", o: ["«Едіге»", "«Қозы Көрпеш – Баян сұлу»", "«Орақ батыр»", "«Ер Көкше – Ер Қосай»", "«Ер Тарғын»"], a: 1 },
+            { id: 181, q: "«Қазақ халық поэзиясының түрлері туралы» мақаласында үйлену тойларында айтылатын, сұрақ пен жауаптан құрылған өлең, бұл –", o: ["Жыр", "Қала өлең", "Өлең", "Қайым", "Қисса"], a: 3 },
+            { id: 182, q: "«XVIII ғасыр батырлары туралы тарихи аңыз-әңгімелер» мақаласында қытайлармен соғыста шегінуге мәжбүр болған Абылайдың рухын көтеріп жырлаған жырау:", o: ["Бұқар жырау", "Үмбетей жырау", "Тәтіқара жырау", "Жиембет жырау", "Доспанбет жырау"], a: 2 },
+            { id: 183, q: "«XVIII ғасыр батырлары туралы тарихи аңыз-әңгімелер» мақаласында Абылайды тұтқында ұстаған жоңғар билеушісі:", o: ["Цеван Рабдан", "Қалдан Серен", "Цеван Доржы", "Қалдан Бошокту", "Лама Доржы"], a: 1 },
+            { id: 184, q: "Ш. Уәлихановтың суретшілік қабілетінің дамуына әсер еткен, кадет корпусындағы бейнелеу өнері ұстазын көрсетіңіз.", o: ["И. Ждан-Пушкин", "Н. Костылецкий", "К. Гутковский", "А. Сулоцкий", "А. Померанцев"], a: 4 },
+            { id: 185, q: "Ш. Уәлихановтың 15 жасында салған алғашқы суреттерінің бірін анықтаңыз.", o: ["«Ұлы жүздің сұлтаны Мамырхан Рүстемов»", "«Тезек төренің бейнесі»", "«Верста бағаны маңындағы пейзаж»", "«Сарыбағыш руының биі Аилшы Шамратовтың баласы»", "«Түп өзенінен балық аулау»"], a: 2 },
+            { id: 186, q: "Шоқан Уәлихановтың суреттері қандай жанрларда салынды?", o: ["Пейзаж, портрет", "Натюрморт", "Тарихи жанр", "Мифологиялық жанр", "Соғыс, шайқас көріністері"], a: 0 },
+            { id: 187, q: "Ш. Уәлихановтың Сырымбеттегі Айғаным ханшаның қонысы бейнеленген суретінде қандай құрылыстар көрсетілген?", o: ["Үй, киіз үй, ат қорасы, монша және қойма", "Үй, мешіт, диірмен, қойма және ат қорасы", "Үй, казарма, ат қорасы, мектеп және қойма", "Үй, жазғы сарай, монша, диірмен және мешіт", "Үй, монша, шаруашылық қоймасы, мектеп және мешіт"], a: 1 },
+            { id: 188, q: "Ш. Уәлихановтың інілерінің топтық портретінде неше бала бейнеленген және суреттің артқы көрінісінде не көрсетілген?", o: ["Екі бала; Сырымбет тауы", "Үш бала; киіз үйдің қабырғасы", "Төрт бала; ағаш үйдің іші", "Бес бала; дала пейзажы", "Алты бала; мешіт алды"], a: 1 }
+        ];
+
+        // Қолданба күйі (State)
+        let state = {
+            mode: 'practice',
+            quizList: [],
+            currentIndex: 0,
+            answers: {}, // { index: selectedOptionIndexInShuffled }
+            bookmarks: new Set(),
+            timerSeconds: 0,
+            timerInterval: null,
+            lastMistakeIds: []
+        };
+
+        // Жүйелік инициализация
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadHistoryBanner();
+            document.addEventListener('keydown', handleKeydown);
+        });
+
+        // Тақырып (Dark/Light mode)
+        function initTheme() {
+            const saved = localStorage.getItem('shokantanu_theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        }
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('shokantanu_theme', isDark ? 'dark' : 'light');
+        }
+
+        // Экрандарды ауыстыру
+        function showScreen(name) {
+            ['menu', 'quiz', 'result', 'database'].forEach(s => {
+                document.getElementById(`screen-${s}`).classList.add('hidden');
+            });
+            document.getElementById(`screen-${name}`).classList.remove('hidden');
+            if (name === 'database') {
+                renderDatabase();
+            }
+            if (name === 'menu') {
+                stopTimer();
+                loadHistoryBanner();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Араластыру (Fisher-Yates)
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // Жаңа тест бастау
+        function startNewQuiz(customIds = null) {
+            const modeEl = document.querySelector('input[name="testMode"]:checked');
+            const rangeEl = document.querySelector('input[name="questionRange"]:checked');
+            const shuffleQ = document.getElementById('shuffleQuestions').checked;
+            const shuffleO = document.getElementById('shuffleOptions').checked;
+
+            state.mode = modeEl ? modeEl.value : 'practice';
+            let source = [];
+
+            if (customIds && customIds.length > 0) {
+                source = QUESTIONS.filter(q => customIds.includes(q.id));
+            } else {
+                const rangeVal = rangeEl ? rangeEl.value : 'all';
+                if (rangeVal === 'all') source = [...QUESTIONS];
+                else if (rangeVal === '1-50') source = QUESTIONS.slice(0, 50);
+                else if (rangeVal === '51-100') source = QUESTIONS.slice(50, 100);
+                else if (rangeVal === '101-150') source = QUESTIONS.slice(100, 150);
+                else if (rangeVal === '151-188') source = QUESTIONS.slice(150, 188);
+                else if (rangeVal === 'random30') source = shuffle(QUESTIONS).slice(0, 30);
+            }
+
+            if (shuffleQ && !customIds) {
+                source = shuffle(source);
+            }
+
+            state.quizList = source.map(q => {
+                const opts = q.o.map((text, idx) => ({ text, isCorrect: idx === q.a }));
+                const finalOpts = shuffleO ? shuffle(opts) : opts;
+                return {
+                    id: q.id,
+                    q: q.q,
+                    options: finalOpts,
+                    correctIndex: finalOpts.findIndex(o => o.isCorrect)
+                };
+            });
+
+            state.currentIndex = 0;
+            state.answers = {};
+            state.bookmarks = new Set();
+            state.timerSeconds = 0;
+
+            document.getElementById('quizModeBadge').textContent = state.mode === 'practice' ? 'Жаттығу режимі' : 'Емтихан режимі';
+            showScreen('quiz');
+            startTimer();
+            renderQuestion();
+            renderNavigators();
+        }
+
+        // Таймер
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+        function startTimer() {
+            stopTimer();
+            document.getElementById('quizTimer').textContent = '00:00';
+            state.timerInterval = setInterval(() => {
+                state.timerSeconds++;
+                document.getElementById('quizTimer').textContent = formatTime(state.timerSeconds);
+            }, 1000);
+        }
+        function stopTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+        }
+
+        // Ағымдағы сұрақты көрсету
+        function renderQuestion() {
+            const item = state.quizList[state.currentIndex];
+            const total = state.quizList.length;
+            const userAns = state.answers[state.currentIndex];
+            const answered = userAns !== undefined;
+
+            document.getElementById('quizCounter').textContent = `${state.currentIndex + 1} / ${total}`;
+            document.getElementById('quizOriginalNum').textContent = `Базадағы нөмірі: #${item.id}`;
+            document.getElementById('questionText').textContent = `${state.currentIndex + 1}. ${item.q}`;
+
+            const pct = ((Object.keys(state.answers).length) / total) * 100;
+            document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+            // Bookmark
+            const bmBtn = document.getElementById('bookmarkBtn');
+            const bmIcon = document.getElementById('bookmarkIcon');
+            if (state.bookmarks.has(state.currentIndex)) {
+                bmBtn.classList.add('text-amber-500', 'bg-amber-50', 'dark:bg-amber-900/30', 'border-amber-300');
+                bmBtn.classList.remove('text-slate-400');
+                bmIcon.setAttribute('fill', 'currentColor');
+            } else {
+                bmBtn.classList.remove('text-amber-500', 'bg-amber-50', 'dark:bg-amber-900/30', 'border-amber-300');
+                bmBtn.classList.add('text-slate-400');
+                bmIcon.setAttribute('fill', 'none');
+            }
+
+            // Options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                let classes = 'w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 group ';
+
+                if (state.mode === 'practice' && answered) {
+                    if (idx === item.correctIndex) {
+                        classes += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
+                    } else if (idx === userAns && userAns !== item.correctIndex) {
+                        classes += 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
+                    } else {
+                        classes += 'border-slate-200 dark:border-slate-800 opacity-60';
+                    }
+                    btn.disabled = true;
+                } else {
+                    if (idx === userAns) {
+                        classes += 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-100 shadow-sm';
+                    } else {
+                        classes += 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/70';
+                    }
+                }
+
+                btn.className = classes;
+                btn.onclick = () => selectOption(idx);
+
+                let letterClass = 'shrink-0 w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm transition-colors ';
+                if (state.mode === 'practice' && answered) {
+                    if (idx === item.correctIndex) letterClass += 'bg-emerald-500 text-white';
+                    else if (idx === userAns) letterClass += 'bg-rose-500 text-white';
+                    else letterClass += 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+                } else if (idx === userAns) {
+                    letterClass += 'bg-indigo-600 text-white';
+                } else {
+                    letterClass += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-indigo-100 group-hover:text-indigo-600';
+                }
+
+                btn.innerHTML = `
+                    <span class="${letterClass}">${LETTERS[idx]}</span>
+                    <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${opt.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Алдыңғы / Келесі
+            document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (state.currentIndex === total - 1) {
+                nextBtn.innerHTML = '<span>Аяқтау</span>';
+                nextBtn.onclick = finishQuiz;
+            } else {
+                nextBtn.innerHTML = `<span>Келесі</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>`;
+                nextBtn.onclick = nextQuestion;
+            }
+
+            renderNavigators();
+        }
+
+        function selectOption(idx) {
+            if (state.mode === 'practice' && state.answers[state.currentIndex] !== undefined) return;
+            state.answers[state.currentIndex] = idx;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestion();
+            }
+        }
+        function nextQuestion() {
+            if (state.currentIndex < state.quizList.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            }
+        }
+        function jumpToQuestion(idx) {
+            state.currentIndex = idx;
+            renderQuestion();
+            document.getElementById('navigatorModal').classList.add('hidden');
+        }
+        function toggleBookmark() {
+            if (state.bookmarks.has(state.currentIndex)) state.bookmarks.delete(state.currentIndex);
+            else state.bookmarks.add(state.currentIndex);
+            renderQuestion();
+        }
+
+        // Сұрақтар картасы
+        function renderNavigators() {
+            const total = state.quizList.length;
+            const answeredCount = Object.keys(state.answers).length;
+            document.getElementById('navStats').textContent = `${answeredCount}/${total} жауап`;
+
+            const targets = [
+                document.getElementById('questionNavigator'),
+                document.getElementById('mobileQuestionNavigator')
+            ];
+
+            targets.forEach(container => {
+                if (!container) return;
+                container.innerHTML = '';
+                state.quizList.forEach((item, idx) => {
+                    const btn = document.createElement('button');
+                    const isCurrent = idx === state.currentIndex;
+                    const ans = state.answers[idx];
+                    const isBm = state.bookmarks.has(idx);
+
+                    let cls = 'h-9 rounded-lg text-xs font-bold transition-all ';
+                    if (isBm) cls += 'ring-2 ring-amber-400 ';
+                    if (isCurrent) cls += 'ring-2 ring-indigo-600 dark:ring-indigo-400 scale-105 ';
+
+                    if (ans !== undefined) {
+                        if (state.mode === 'practice') {
+                            cls += ans === item.correctIndex ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+                        } else {
+                            cls += 'bg-indigo-500 text-white';
+                        }
+                    } else {
+                        cls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+                    }
+
+                    btn.className = cls;
+                    btn.textContent = idx + 1;
+                    btn.onclick = () => jumpToQuestion(idx);
+                    container.appendChild(btn);
+                });
+            });
+        }
+
+        function toggleNavigatorModal() {
+            document.getElementById('navigatorModal').classList.toggle('hidden');
+        }
+
+        // Пернетақтамен басқару
+        function handleKeydown(e) {
+            if (document.getElementById('screen-quiz').classList.contains('hidden')) return;
+            const key = e.key.toLowerCase();
+            if (['1','2','3','4','5'].includes(key)) {
+                selectOption(parseInt(key) - 1);
+            } else if (['a','b','c','d','e'].includes(key)) {
+                selectOption(LETTERS.indexOf(key.toUpperCase()));
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        }
+
+        // Шығу растау
+        function confirmExitQuiz() {
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+        function confirmExitAction() {
+            closeConfirmModal();
+            showScreen('menu');
+        }
+
+        // Тестті аяқтау және нәтижелер
+        function finishQuiz() {
+            stopTimer();
+            let correct = 0, wrong = 0, skipped = 0;
+            const mistakeIds = [];
+
+            state.quizList.forEach((item, idx) => {
+                const ans = state.answers[idx];
+                if (ans === undefined) {
+                    skipped++;
+                    mistakeIds.push(item.id);
+                } else if (ans === item.correctIndex) {
+                    correct++;
+                } else {
+                    wrong++;
+                    mistakeIds.push(item.id);
+                }
+            });
+
+            state.lastMistakeIds = mistakeIds;
+            const total = state.quizList.length;
+            const pct = total ? Math.round((correct / total) * 100) : 0;
+
+            // localStorage-та сақтау
+            localStorage.setItem('shokantanu_last', JSON.stringify({
+                correct, total, pct, time: formatTime(state.timerSeconds), mistakeIds
+            }));
+
+            // Экранды толтыру
+            document.getElementById('resultPercent').textContent = `${pct}%`;
+            document.getElementById('resCorrect').textContent = correct;
+            document.getElementById('resWrong').textContent = wrong;
+            document.getElementById('resSkipped').textContent = skipped;
+            document.getElementById('resTime').textContent = formatTime(state.timerSeconds);
+
+            if (pct >= 85) {
+                document.getElementById('resultEmoji').textContent = '🏆';
+                document.getElementById('resultTitle').textContent = 'Тамаша нәтиже!';
+                document.getElementById('resultSubtitle').textContent = 'Сіз «Шоқантану» пәнін өте жақсы меңгергенсіз.';
+            } else if (pct >= 60) {
+                document.getElementById('resultEmoji').textContent = '👏';
+                document.getElementById('resultTitle').textContent = 'Жақсы нәтиже!';
+                document.getElementById('resultSubtitle').textContent = 'Тағы аз ғана дайындалсаңыз, үздік боласыз.';
+            } else {
+                document.getElementById('resultEmoji').textContent = '📚';
+                document.getElementById('resultTitle').textContent = 'Қайталап көріңіз';
+                document.getElementById('resultSubtitle').textContent = 'Қатемен жұмыс жасап, біліміңізді шыңдаңыз.';
+            }
+
+            const retryBtn = document.getElementById('retryMistakesBtn');
+            if (mistakeIds.length > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.textContent = `Қатемен жұмыс (${mistakeIds.length})`;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            // Шолу тізімі
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+            state.quizList.forEach((item, idx) => {
+                const ans = state.answers[idx];
+                const isOk = ans === item.correctIndex;
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border ${isOk ? 'border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20'}`;
+
+                const userText = ans !== undefined ? `${LETTERS[ans]}) ${item.options[ans].text}` : 'Жауап берілмеген';
+                const correctText = `${LETTERS[item.correctIndex]}) ${item.options[item.correctIndex].text}`;
+
+                card.innerHTML = `
+                    <p class="font-bold text-sm text-slate-800 dark:text-white mb-2">${idx + 1}. ${item.q}</p>
+                    <p class="text-xs font-medium ${isOk ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                        Сіздің жауабыңыз: ${userText}
+                    </p>
+                    ${!isOk ? `<p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-1">Дұрыс жауап: ${correctText}</p>` : ''}
+                `;
+                reviewList.appendChild(card);
+            });
+
+            showScreen('result');
+        }
+
+        function retryMistakes() {
+            if (state.lastMistakeIds.length > 0) {
+                startNewQuiz(state.lastMistakeIds);
+            }
+        }
+
+        // Тарих баннері
+        function loadHistoryBanner() {
+            const raw = localStorage.getItem('shokantanu_last');
+            const banner = document.getElementById('historyBanner');
+            if (!raw) {
+                banner.classList.add('hidden');
+                return;
+            }
+            const data = JSON.parse(raw);
+            banner.classList.remove('hidden');
+            document.getElementById('lastScoreText').textContent = `${data.correct} / ${data.total} дұрыс (${data.pct}%) • Уақыт: ${data.time}`;
+            const retryBtn = document.getElementById('retryLastMistakesBtn');
+            if (data.mistakeIds && data.mistakeIds.length > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.textContent = `Қатемен жұмыс (${data.mistakeIds.length})`;
+                state.lastMistakeIds = data.mistakeIds;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        function startLastMistakes() {
+            if (state.lastMistakeIds.length > 0) startNewQuiz(state.lastMistakeIds);
+        }
+
+        function clearHistory() {
+            localStorage.removeItem('shokantanu_last');
+            loadHistoryBanner();
+        }
+
+        // Толық базаны іздеу және көрсету
+        function renderDatabase() {
+            const query = (document.getElementById('dbSearchInput').value || '').trim().toLowerCase();
+            const list = document.getElementById('dbList');
+            const filtered = QUESTIONS.filter(q =>
+                q.q.toLowerCase().includes(query) ||
+                q.o.some(opt => opt.toLowerCase().includes(query)) ||
+                String(q.id) === query
+            );
+
+            document.getElementById('dbCountText').textContent = `Табылғаны: ${filtered.length} / ${QUESTIONS.length} сұрақ`;
+            list.innerHTML = '';
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'glass-card border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm';
+                const optsHtml = item.o.map((opt, idx) => {
+                    const isRight = idx === item.a;
+                    return `<li class="text-xs sm:text-sm py-1 px-2.5 rounded-lg ${isRight ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 font-semibold' : 'text-slate-600 dark:text-slate-400'}">${LETTERS[idx]}) ${opt} ${isRight ? '✓' : ''}</li>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-2.5"><span class="text-indigo-600 dark:text-indigo-400">#${item.id}.</span> ${item.q}</p>
+                    <ul class="space-y-1">${optsHtml}</ul>
+                `;
+                list.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
+```
